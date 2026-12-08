@@ -31,7 +31,7 @@ export function Automation() {
   }, [running, active])
 
   return (
-    <section id={p.id} className="relative py-24 md:py-36">
+    <section id={p.id} className="relative py-16 md:py-24">
       <Container>
         <SectionHeading label={p.label} title={p.title} body={p.body} link={p.link} />
 

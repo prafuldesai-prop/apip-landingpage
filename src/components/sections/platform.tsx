@@ -23,7 +23,7 @@ export function Platform() {
   const imgScale = useTransform(scrollYProgress, [0, 0.5, 1], reduce ? [1, 1, 1] : [1.12, 1, 1.04])
 
   return (
-    <section id={p.id} className="relative py-24 md:py-36">
+    <section id={p.id} className="relative py-16 md:py-24">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
           <SectionHeading label={p.label} title={p.title} body={p.body} link={p.link} align="left" className="lg:col-span-7" />
@@ -32,7 +32,7 @@ export function Platform() {
           </div>
         </div>
 
-        <Reveal className="mt-14 md:mt-20">
+        <Reveal className="mt-12 md:mt-14">
           <div ref={hub} className="overflow-hidden rounded-panel bg-stage">
             <motion.div style={{ scale: imgScale }} className="will-change-transform">
               <ProductImage file={p.image.src} alt={p.image.alt} />

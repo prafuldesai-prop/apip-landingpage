@@ -21,11 +21,11 @@ export function Messenger() {
   const [custom, config, ...iconFeatures] = p.features
 
   return (
-    <section id={p.id} className="relative overflow-hidden py-24 md:py-36">
+    <section id={p.id} className="relative overflow-hidden py-16 md:py-24">
       <Container>
         <SectionHeading label={p.label} title={p.title} body={p.body} link={p.link} />
 
-        <div ref={stage} className="mt-14 md:mt-20">
+        <div ref={stage} className="mt-12 md:mt-14">
           <motion.div style={{ scale, borderRadius: radius }} className="overflow-hidden bg-tint-coral will-change-transform">
             <ProductImage file={p.image.src} alt={p.image.alt} />
           </motion.div>

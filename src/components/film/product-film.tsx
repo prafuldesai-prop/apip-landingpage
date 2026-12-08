@@ -256,9 +256,28 @@ function Ripple({ step, time, dark }: { step: CursorStep; time: MotionValue<numb
 
 /* ---------------------------------------------------------------- chapter chips */
 
-export function FilmChapters({ film, className }: { film: Film; className?: string }) {
+export function FilmChapters({
+  film,
+  className,
+  variant = 'chips',
+}: {
+  film: Film
+  className?: string
+  /** chips: loose pills. bar: one floating white pill holding all chapters. */
+  variant?: 'chips' | 'bar'
+}) {
+  const bar = variant === 'bar'
   return (
-    <div role="tablist" aria-label="Product preview chapters" className={cn('flex flex-wrap gap-2', className)}>
+    <div
+      role="tablist"
+      aria-label="Product preview chapters"
+      className={cn(
+        bar
+          ? 'no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-[0_0_0_1px_var(--color-line),0_12px_30px_-12px_rgb(2_9_58/0.18)]'
+          : 'flex flex-wrap gap-2',
+        className,
+      )}
+    >
       {SCENES.map((s, i) => {
         const active = i === film.index
         return (
@@ -269,10 +288,12 @@ export function FilmChapters({ film, className }: { film: Film; className?: stri
             aria-selected={active}
             onClick={() => film.select(i)}
             className={cn(
-              'relative isolate h-10 overflow-hidden rounded-full px-4 text-[14px] font-semibold transition-[color,box-shadow,background-color] duration-300',
+              'relative isolate h-10 shrink-0 overflow-hidden whitespace-nowrap rounded-full px-4 text-[14px] font-semibold transition-[color,box-shadow,background-color] duration-300',
               active
                 ? 'bg-accent-soft text-accent shadow-[0_0_0_1px_rgb(0_87_255/0.25)]'
-                : 'bg-surface-2 text-body hover:bg-surface-3 hover:text-ink',
+                : bar
+                  ? 'text-body hover:bg-surface-2 hover:text-ink'
+                  : 'bg-surface-2 text-body hover:bg-surface-3 hover:text-ink',
             )}
           >
             {active && (

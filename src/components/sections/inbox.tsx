@@ -31,7 +31,7 @@ export function Inbox() {
   }
 
   return (
-    <section id={p.id} className="relative py-12 md:py-20">
+    <section id={p.id} className="relative py-6 md:py-10">
       <Container>
         <div className="relative overflow-hidden rounded-panel bg-stage px-6 pb-6 pt-16 md:px-14 md:pb-14 md:pt-24">
           <div
@@ -50,7 +50,7 @@ export function Inbox() {
         </div>
       </Container>
 
-      <div className="mt-16 md:mt-24">
+      <div className="mt-12 md:mt-16">
         <Container className="flex items-center justify-end gap-2">
           <CarouselButton label="Previous" disabled={edge.start} onClick={() => scrollByCard(-1)}>
             <ArrowLeft size={18} weight="bold" />

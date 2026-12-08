@@ -9,9 +9,9 @@ import { Reveal } from '@/components/ui/reveal'
 export function FinalCta() {
   const reduce = useReducedMotion()
   return (
-    <section className="pb-24 md:pb-32">
+    <section className="pb-16 md:pb-24">
       <Container>
-        <div className="relative isolate overflow-hidden rounded-panel bg-accent px-6 py-20 text-center md:px-16 md:py-32">
+        <div className="relative isolate overflow-hidden rounded-panel bg-accent px-6 py-16 text-center md:px-16 md:py-24">
           {/* Slow drifting light. Draws the eye to the last conversion point. */}
           <motion.div
             aria-hidden="true"

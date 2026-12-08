@@ -28,7 +28,7 @@ export function StatementQuote({ t }: { t: Testimonial }) {
   ]
 
   return (
-    <section className="bg-surface-2 py-24 md:py-36" aria-label={`${t.company} testimonial`}>
+    <section className="bg-surface-2 py-16 md:py-24" aria-label={`${t.company} testimonial`}>
       <Container>
         <figure className="mx-auto max-w-[1060px]">
           <Reveal>
@@ -64,7 +64,7 @@ export function StatementQuote({ t }: { t: Testimonial }) {
 /** Editorial card with the attribution column on the left. */
 export function CardQuote({ t }: { t: Testimonial }) {
   return (
-    <section className="pb-24 md:pb-36" aria-label={`${t.company} testimonial`}>
+    <section className="pb-16 md:pb-24" aria-label={`${t.company} testimonial`}>
       <Container>
         <Reveal>
           <figure className="grid gap-10 rounded-panel bg-surface-2 p-8 md:grid-cols-12 md:gap-12 md:p-14">
