@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   APIP design tokens
+   One source for color, type, radius, elevation and motion. Components use
+   the Tailwind utilities these generate (bg-surface-2, text-ink, rounded-panel,
+   shadow-card, ease-out-expo ...), never raw hex values.
+
+   Rules
+   - Theme: light, locked page-wide. Dark "stage" panels are contained cards.
+   - Accent: brand blue (--color-accent). One accent across the whole page.
+   - Radius: interactive = pill. Panels = 32px. Cards = 24px. Media = 16px.
+   ========================================================================== */
+
+@theme {
+  /* Type (font files come from next/font in app/layout.tsx) */
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-display: clamp(2.75rem, 5.2vw, 4.75rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+  --text-h2: clamp(2.1rem, 4.2vw, 3.6rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.3;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.6;
+
+  /* Neutrals */
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f5f6f9; /* soft panels, monday-style grey trays */
+  --color-surface-3: #eceef3;
+  --color-ink: #0b1124;
+  --color-body: #4a5368;
+  --color-muted: #6c7489;
+  --color-line: rgb(11 17 36 / 0.08);
+  --color-line-strong: rgb(11 17 36 / 0.16);
+
+  /* Brand */
+  --color-accent: #0057ff;
+  --color-accent-hover: #0047d1;
+  --color-accent-soft: #e9f0ff;
+  --color-accent-ink: #8fb3ff; /* accent on dark */
+  --color-navy: #02093a;
+  --color-stage: #050b2e;
+  --color-stage-2: #0d1a52;
+
+  /* Scene tints (product film + feature art backdrops) */
+  --color-tint-blue: #e7efff;
+  --color-tint-coral: #fdeeea;
+  --color-tint-mint: #e7f5f0;
+  --color-tint-lilac: #f1edfb;
+  --color-tint-sand: #fbf2e6;
+
+  /* Radius */
+  --radius-panel: 2rem;
+  --radius-card: 1.5rem;
+  --radius-media: 1rem;
+
+  /* Elevation (tinted, never pure black) */
+  --shadow-card: 0 1px 2px rgb(11 17 36 / 0.04), 0 12px 32px -14px rgb(10 30 90 / 0.14);
+  --shadow-lift: 0 2px 6px rgb(11 17 36 / 0.05), 0 32px 64px -28px rgb(10 40 120 / 0.28);
+  --shadow-float: 0 24px 48px -16px rgb(10 30 90 / 0.28), 0 0 0 1px rgb(11 17 36 / 0.05);
+  --shadow-cta: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 10px 24px -10px rgb(0 87 255 / 0.65);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+}
+
+@layer components {
+  /* Cursor-following highlight. --mx / --my are written by useSpotlight(). */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 500ms var(--ease-spring);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(0 87 255 / 0.08), transparent 60%);
+    z-index: 1;
+  }
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee { animation: none !important; }
+}
