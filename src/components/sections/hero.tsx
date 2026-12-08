@@ -2,10 +2,11 @@
 
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { hero } from '@/content/landing'
+import { hero, trusted } from '@/content/landing'
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { FilmChapters, ProductFilm, useFilm } from '@/components/film/product-film'
+import { FlipWall } from '@/components/ui/flip-wall'
 import { ease } from '@/lib/motion'
 
 /**
@@ -34,7 +35,26 @@ function Word({ children, i, italic }: { children: string; i: number; italic?: b
   )
 }
 
-/** Centred editorial hero; the product film rises underneath on a soft blue stage and levels out on scroll. */
+/** Product shots (all from the live page) on the backs of the flip tiles. */
+const SHOTS: string[] = [
+  'bento-fin.png',
+  'bento-inbox-multiplayer.png',
+  'bento-workflows.png',
+  'bento-article-suggestions.png',
+  'bento-messenger-customizable.png',
+  'bento-inbox-lightning-fast.png',
+  'bento-platform-reporting.png',
+  'bento-inbox-configurable.png',
+  'bento-conversation-topics.png',
+  'bento-inbox-team-management.png',
+  'bento-messenger-configurable.png',
+  'bento-inbox-omnichannel.png',
+]
+
+/**
+ * Centred editorial hero with a flip-tile wall (customer logos turning into product shots) on both sides;
+ * the product film rises underneath on a soft blue stage and levels out on scroll.
+ */
 export function Hero() {
   const reduce = useReducedMotion()
   const film = useFilm()
@@ -53,6 +73,42 @@ export function Hero() {
     transition: { duration: 0.9, delay, ease: ease.out },
   })
 
+  const copy = (
+    <Container className="relative z-10 pt-32 text-center md:pt-40">
+      <h1 className="mx-auto max-w-[19ch] text-balance text-[clamp(2.6rem,5.4vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink">
+        <Word i={i++}>{hero.titleBefore}</Word>{' '}
+        <span className="relative isolate inline-block">
+          <Word i={i++} italic>
+            {hero.titleAccent}
+          </Word>
+          <motion.span
+            aria-hidden="true"
+            className="absolute -bottom-[0.02em] left-[0.02em] right-[0.06em] -z-10 h-[0.16em] origin-left rounded-full bg-accent/15"
+            initial={reduce ? false : { scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.9, delay: 0.9, ease: ease.out }}
+          />
+        </span>{' '}
+        {rest.map((w, k) => (
+          <span key={k}>
+            <Word i={i++}>{w}</Word>{' '}
+          </span>
+        ))}
+      </h1>
+
+      <motion.p {...fadeUp(0.55)} className="mx-auto mt-7 max-w-[52ch] text-lead text-body">
+        {hero.body}
+      </motion.p>
+
+      <motion.div {...fadeUp(0.7)} className="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <Button href={hero.primary.href}>{hero.primary.label}</Button>
+        <Button href={hero.secondary.href} variant="secondary">
+          {hero.secondary.label}
+        </Button>
+      </motion.div>
+    </Container>
+  )
+
   return (
     <section id="top" className="relative overflow-hidden">
       {/* Top wash */}
@@ -61,39 +117,9 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[760px] bg-[radial-gradient(60%_60%_at_50%_0%,rgb(0_87_255/0.07),transparent_72%)]"
       />
 
-      <Container className="relative pt-32 text-center md:pt-40">
-        <h1 className="mx-auto max-w-[19ch] text-balance text-[clamp(2.6rem,5.4vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink">
-          <Word i={i++}>{hero.titleBefore}</Word>{' '}
-          <span className="relative isolate inline-block">
-            <Word i={i++} italic>
-              {hero.titleAccent}
-            </Word>
-            <motion.span
-              aria-hidden="true"
-              className="absolute -bottom-[0.02em] left-[0.02em] right-[0.06em] -z-10 h-[0.16em] origin-left rounded-full bg-accent/15"
-              initial={reduce ? false : { scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.9, delay: 0.9, ease: ease.out }}
-            />
-          </span>{' '}
-          {rest.map((w, k) => (
-            <span key={k}>
-              <Word i={i++}>{w}</Word>{' '}
-            </span>
-          ))}
-        </h1>
-
-        <motion.p {...fadeUp(0.55)} className="mx-auto mt-7 max-w-[52ch] text-lead text-body">
-          {hero.body}
-        </motion.p>
-
-        <motion.div {...fadeUp(0.7)} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Button href={hero.primary.href}>{hero.primary.label}</Button>
-          <Button href={hero.secondary.href} variant="secondary">
-            {hero.secondary.label}
-          </Button>
-        </motion.div>
-      </Container>
+      <FlipWall logos={trusted.logos} shots={SHOTS} className="pb-4">
+        {copy}
+      </FlipWall>
 
       {/* Product stage */}
       <Container className="relative mt-16 pb-16 md:mt-20 md:pb-24">

@@ -8,12 +8,14 @@ export function ProductImage({
   alt = '',
   sizes = '(min-width: 1280px) 1200px, 100vw',
   priority = false,
+  loading,
   className,
 }: {
   file: string
   alt?: string
   sizes?: string
   priority?: boolean
+  loading?: 'eager' | 'lazy'
   className?: string
 }) {
   const [w, h] = dims(file)
@@ -25,6 +27,7 @@ export function ProductImage({
       height={h}
       sizes={sizes}
       priority={priority}
+      loading={priority ? undefined : loading}
       draggable={false}
       className={cn('block h-auto w-full select-none', className)}
     />
